@@ -14,6 +14,7 @@ This project demonstrates and tests cron-based thread creation in LangGraph.
    - Fill in your LangGraph API credentials:
      - `LANGGRAPH_API_URL`: Your LangGraph API endpoint
      - `LANGGRAPH_API_KEY`: Your API key
+     - `ASSISTANT_ID`: Your deployed assistant/agent ID
 
 ## Running the Test
 
@@ -37,10 +38,6 @@ The script:
 3. Tests thread visibility via search
 4. Tests thread visibility via direct GET
 5. Cleans up the test cron
-
-## Configuration
-
-Edit `ASSISTANT_ID` in `repro_issue.ts` to match your deployment's graph/assistant ID.
 
 ## Requirements
 
