@@ -93,6 +93,12 @@ async function runReproduction() {
       console.error(`❌ FAIL: Thread search returned 0 results for userId: ${UNIQUE_USER_ID}`);
     } else {
       console.log(`✅ SUCCESS: Thread found via search.`);
+      console.log(`   > Found ${searchResults.length} thread(s)`);
+      const firstThread = searchResults[0];
+      if (firstThread) {
+        console.log(`   > Thread ID: ${firstThread.thread_id}`);
+        console.log(`   > Metadata:`, JSON.stringify(firstThread.metadata, null, 2));
+      }
     }
 
     // 4. THE FAIL STATE: Try to fetch the thread directly by ID
@@ -100,6 +106,10 @@ async function runReproduction() {
     try {
       const thread = await client.threads.get(generatedThreadId);
       console.log(`✅ SUCCESS: Thread fetched directly.`);
+      console.log(`   > Thread ID: ${thread.thread_id}`);
+      console.log(`   > Created At: ${thread.created_at}`);
+      console.log(`   > Status: ${thread.status}`);
+      console.log(`   > Metadata:`, JSON.stringify(thread.metadata, null, 2));
     } catch (error: any) {
       if (error.status === 404 || error.message?.includes("404")) {
         console.error(`❌ FAIL: API returned 404 Not Found for Thread ID: ${generatedThreadId}`);
